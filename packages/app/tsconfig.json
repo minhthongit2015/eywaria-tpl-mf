@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // No "vite/client" and no "node": a library with no bundler of its own, rendered in a browser
+    // and a webview. The two deliveries that bundle it choose the rest.
+    "rootDir": "src",
+    // ui-library and ui-prebuilt are checked against the declarations they ship (`types/`): their
+    // sources import each other through aliases only their own tsconfig knows. Vite reads the source.
+    "customConditions": []
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

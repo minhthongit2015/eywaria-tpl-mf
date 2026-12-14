@@ -1,0 +1,37 @@
+{
+  "name": "@eywaria-tpl-mf/app",
+  "version": "1.0.0",
+  "description": "The product surface both the desktop window and the browser show: routes, pages and the frame, drawn from the daemon through the host port - renderer-independent, no I/O of its own",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-libs/design-systems": "workspace:*",
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@eywaria/control-endpoint": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@eywaria-tpl-mf/core": "workspace:*",
+    "@eywaria-tpl-mf/eywarian": "workspace:*",
+    "@solidjs/router": "1.0.0",
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3"
+  }
+}

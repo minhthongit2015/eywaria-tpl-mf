@@ -1,0 +1,41 @@
+{
+  "name": "@eywarians/eywaria-tpl-mf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @eywaria-tpl-mf/cli dev",
+    "dev:web": "pnpm --filter @eywaria-tpl-mf/web dev",
+    "dev:desktop": "pnpm --filter @eywaria-tpl-mf/desktop dev",
+    "dev:inspect": "pnpm --filter @eywaria-tpl-mf/cli dev:inspect",
+    "start": "pnpm --filter @eywaria-tpl-mf/cli start",
+    "cli": "pnpm --filter @eywaria-tpl-mf/cli cli",
+    "setup:rust": "node scripts/setup-rust.mjs",
+    "build": "pnpm build:web && pnpm build:cli",
+    "build:web": "pnpm --filter @eywaria-tpl-mf/web build && pnpm --filter @eywaria-tpl-mf/web check:budget",
+    "check:budget": "pnpm --filter @eywaria-tpl-mf/web check:budget",
+    "build:cli": "pnpm --filter @eywaria-tpl-mf/cli build",
+    "build:desktop": "pnpm build && pnpm --filter @eywaria-tpl-mf/desktop bundle",
+    "build:cli-dist": "pnpm build && pnpm --filter @eywaria-tpl-mf/cli dist",
+    "desktop:icons": "pnpm --filter @eywaria-tpl-mf/desktop icons",
+    "test": "pnpm --filter @eywaria-tpl-mf/test test",
+    "typecheck": "pnpm --filter \"@eywaria-tpl-mf/*\" -r typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.15.21",
+    "eslint": "10.4.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.8.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.59.4"
+  }
+}

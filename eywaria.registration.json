@@ -1,0 +1,69 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-mf",
+      "displayName": "Multi-face app",
+      "kind": "standalone",
+      "layer": {
+        "mode": "inherit"
+      }
+    },
+    {
+      "eywarianId": "eywaria-tpl-mf-console",
+      "displayName": "Multi-face app faces",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src/face"],
+      "users": "owner-reach",
+      "origins": [
+        "http://localhost:4460",
+        "http://127.0.0.1:4460",
+        "http://localhost:4463",
+        "http://127.0.0.1:4463",
+        "http://localhost:4461",
+        "http://127.0.0.1:4461",
+        "http://tauri.localhost",
+        "tauri://localhost"
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-mf-web",
+      "name": "Multi-face app web face",
+      "kind": "web-app",
+      "path": "packages/web",
+      "eywarian": "eywaria-tpl-mf-console",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    },
+    {
+      "id": "eywaria-tpl-mf-desktop",
+      "name": "Multi-face app desktop",
+      "kind": "desktop-app",
+      "path": "packages/desktop",
+      "eywarian": "eywaria-tpl-mf-console",
+      "channels": ["installable-build"],
+      "build": {
+        "command": "pnpm bundle",
+        "output": "src-tauri/target/release/bundle"
+      }
+    },
+    {
+      "id": "eywaria-tpl-mf-cli",
+      "name": "Multi-face app CLI",
+      "kind": "cli",
+      "channels": ["cli-release"],
+      "path": "packages/cli",
+      "eywarian": "eywaria-tpl-mf",
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}

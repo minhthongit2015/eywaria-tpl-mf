@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "bundle": {
+    "externalBin": ["binaries/node"],
+    "resources": {
+      "../../cli/dist/cli.js": "daemon/cli.js",
+      "../../web/dist/": "daemon/web/"
+    }
+  }
+}

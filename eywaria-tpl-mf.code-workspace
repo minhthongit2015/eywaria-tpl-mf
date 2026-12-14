@@ -1,0 +1,49 @@
+{
+  // Open this file rather than the folder: the daemon, its three faces and the
+  // contract between them are read together constantly.
+  "folders": [
+    { "name": "eywaria-tpl-mf", "path": "." },
+    { "name": "app", "path": "packages/app" },
+    { "name": "cli", "path": "packages/cli" },
+    { "name": "client", "path": "packages/client" },
+    { "name": "core", "path": "packages/core" },
+    { "name": "desktop", "path": "packages/desktop" },
+    { "name": "eywarian", "path": "packages/eywarian" },
+    { "name": "runtime", "path": "packages/runtime" },
+    { "name": "test", "path": "packages/test" },
+    { "name": "web", "path": "packages/web" },
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "typescript.enablePromptUseWorkspaceTsdk": true,
+    "eslint.useFlatConfig": true,
+    "files.exclude": { "**/node_modules": true, "**/dist": true },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/src-tauri/target": true,
+      "**/src-tauri/gen": true,
+      "**/src-tauri/binaries": true,
+    },
+    "files.watcherExclude": {
+      "**/node_modules/**": true,
+      "**/dist/**": true,
+      "**/src-tauri/target/**": true,
+      "**/src-tauri/gen/**": true,
+    },
+    // The Rust crate does not sit at the workspace root, so rust-analyzer is pointed at it.
+    "rust-analyzer.linkedProjects": ["packages/desktop/src-tauri/Cargo.toml"],
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "vitest.explorer",
+      "rust-lang.rust-analyzer",
+      "tauri-apps.tauri-vscode",
+    ],
+  },
+}

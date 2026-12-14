@@ -1,0 +1,39 @@
+[package]
+name = "eywaria-tpl-mf"
+version = "1.0.0"
+description = "The desktop shell: applies the launch rule, finds or starts the daemon, and opens the window"
+authors = ["Eywaria"]
+edition = "2021"
+# The oldest Rust that can build Tauri 2.11; rust-toolchain.toml pins the one it is built with.
+rust-version = "1.77.2"
+
+# `_lib`: on Windows a library sharing the binary's name produces two `app.pdb` files and the
+# linker fails. Generic on purpose - the scaffolder renames the package, and a name derived from
+# it here would survive the copy as a lie.
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+# `@tauri-apps/api` in packages/desktop/package.json stays on the same minor as this crate:
+# `tauri build` refuses to run when they differ. Cargo.lock holds the tested set of `tauri-*`
+# crates; resolved afresh, `tauri` takes its newest minor (ahead of the npm package), and pinning
+# it alone pairs it with newer `tauri-runtime` crates it does not compile against. Move both together.
+tauri = { version = "2.11.5", features = [] }
+serde = { version = "1", features = ["derive"] }
+# Reads the daemon's record (`daemon.json`), which the TypeScript daemon writes.
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+# `AttachConsole`: a release build has no console of its own (windows_subsystem), so `--cli` attaches
+# to the terminal it was started from before handing it to Node.
+windows-sys = { version = "0.61.2", features = ["Win32_System_Console"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

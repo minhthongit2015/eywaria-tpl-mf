@@ -1,0 +1,35 @@
+{
+  "name": "@eywaria-tpl-mf/desktop",
+  "version": "1.0.0",
+  "description": "Tauri delivery - the Rust shell that applies the launch rule, finds or starts the daemon, and bundles Node as a sidecar; the webview build and its host",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "vite:dev": "eywarian-vite-dev",
+    "vite:build": "tsc --noEmit && vite build",
+    "build": "pnpm vite:build",
+    "bundle": "node --conditions=development scripts/fetch-node-sidecar.mjs && tauri build --config src-tauri/tauri.bundle.conf.json",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri",
+    "icons": "tauri icon"
+  },
+  "dependencies": {
+    "@eywaria-tpl-mf/app": "workspace:*",
+    "@tauri-apps/api": "2.11.1",
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "@eywaria-libs/app-platform": "workspace:*",
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@tauri-apps/cli": "2.11.4",
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vite": "8.0.14",
+    "vite-plugin-solid": "2.11.0"
+  }
+}

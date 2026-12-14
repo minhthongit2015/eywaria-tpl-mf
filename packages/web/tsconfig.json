@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    // Checked against the declarations ui-library and ui-prebuilt ship, as the app package is.
+    "customConditions": []
+  },
+  "include": ["src", "vite.config.ts", "scripts"],
+  "exclude": ["node_modules", "dist"]
+}

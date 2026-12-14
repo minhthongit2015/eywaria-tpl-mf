@@ -1,0 +1,32 @@
+{
+  // Every task runs a ROOT package.json script, never `pnpm --filter @scope/...`: the
+  // scaffolder rewrites the package scope, and a filter written here would name a package
+  // that no longer exists.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev: daemon",
+      "type": "shell",
+      "command": "pnpm dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "The daemon in the foreground, restarted on change; control endpoint on 4460"
+    },
+    {
+      "label": "Dev: web face",
+      "type": "shell",
+      "command": "pnpm dev:web",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "The browser face with hot reload on 4463, proxying the control socket to the daemon"
+    },
+    {
+      "label": "Dev: desktop face",
+      "type": "shell",
+      "command": "pnpm dev:desktop",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "The Tauri window over the desktop Vite server on 4461; finds the running daemon"
+    }
+  ]
+}

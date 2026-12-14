@@ -1,0 +1,40 @@
+{
+  "name": "@eywaria-tpl-mf/cli",
+  "version": "1.0.0",
+  "description": "The command-line face: starts, stops and watches the daemon, and reaches everything it offers through its control endpoint - interactive at a terminal, fully scripted elsewhere",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch --conditions=development src/main.ts start --view none --allow-origin http://localhost:4463 --allow-origin http://127.0.0.1:4463",
+    "dev:inspect": "tsx --inspect=127.0.0.1:4462 --conditions=development src/main.ts start --view none --allow-origin http://localhost:4463",
+    "cli": "tsx --conditions=development src/main.ts",
+    "build": "tsup",
+    "dist": "node --conditions=development scripts/pack-dist.mjs",
+    "start": "node dist/cli.js start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-libs/app-platform": "workspace:*",
+    "@eywaria-libs/cli-kit": "workspace:*",
+    "@eywaria/control-endpoint": "workspace:*",
+    "@eywaria-tpl-mf/core": "workspace:*",
+    "@eywaria-tpl-mf/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "tsup": "8.5.1",
+    "tsx": "4.22.3",
+    "typescript": "6.0.3"
+  }
+}

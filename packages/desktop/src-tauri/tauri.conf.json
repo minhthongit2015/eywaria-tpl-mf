@@ -1,0 +1,50 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "productName": "eywaria-tpl-mf",
+  "mainBinaryName": "eywaria-tpl-mf",
+  "version": "1.0.0",
+  "identifier": "com.eywaria.eywaria-tpl-mf",
+  "build": {
+    "beforeDevCommand": "pnpm vite:dev",
+    "beforeBuildCommand": "pnpm vite:build",
+    "devUrl": "http://localhost:4461",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "eywaria-tpl-mf",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 720,
+        "minHeight": 520,
+        "center": true,
+        "visible": false,
+        "backgroundColor": "#0b1020",
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:* http://localhost:* https: ws://127.0.0.1:* ws://localhost:* wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self' http://localhost:4461; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:4461; style-src 'self' 'unsafe-inline' http://localhost:4461; img-src 'self' asset: data: blob: http://localhost:4461; font-src 'self' data: http://localhost:4461; connect-src 'self' ipc: http://ipc.localhost http://localhost:4461 ws://localhost:4461 http://127.0.0.1:* http://localhost:* https: ws://127.0.0.1:* ws://localhost:* wss:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "A local app with three faces: desktop, CLI and web",
+    "longDescription": "A daemon on this machine, connected to Eywaria, with a desktop window, a CLI and a browser view.",
+    "publisher": "Eywaria",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {}
+}

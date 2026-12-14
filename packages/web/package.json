@@ -1,0 +1,30 @@
+{
+  "name": "@eywaria-tpl-mf/web",
+  "version": "1.0.0",
+  "description": "Browser delivery - the document the daemon serves, its Vite build, and the browser host (a one-time ticket for a session cookie; under its dev server, a session the server opens)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eywarian-vite-dev",
+    "build": "tsc --noEmit && vite build",
+    "check:budget": "node scripts/check-budget.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria/control-endpoint": "workspace:*",
+    "@eywaria-tpl-mf/app": "workspace:*",
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "@eywaria-libs/app-platform": "workspace:*",
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@eywaria-tpl-mf/core": "workspace:*",
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vite": "8.0.14",
+    "vite-plugin-solid": "2.11.0"
+  }
+}

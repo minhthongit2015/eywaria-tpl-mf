@@ -1,0 +1,37 @@
+{
+  "name": "@eywaria-tpl-mf/test",
+  "version": "1.0.0",
+  "description": "The only package that owns test files - the domain store, the daemon end to end over its control endpoint, the CLI, the eywarian contract, the client bootstrap, and the product surface's logic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-libs/app-platform": "workspace:*",
+    "@eywaria-libs/cli-kit": "workspace:*",
+    "@eywaria/control-endpoint": "workspace:*",
+    "@eywaria/eywaria-client": "workspace:*",
+    "@eywaria/eywarian-core": "workspace:*",
+    "@eywaria-tpl-mf/app": "workspace:*",
+    "@eywaria-tpl-mf/cli": "workspace:*",
+    "@eywaria-tpl-mf/client": "workspace:*",
+    "@eywaria-tpl-mf/core": "workspace:*",
+    "@eywaria-tpl-mf/eywarian": "workspace:*",
+    "@eywaria-tpl-mf/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@testing-library/jest-dom": "7.0.1",
+    "@types/node": "22.15.21",
+    "jsdom": "29.1.1",
+    "solid-js": "1.9.15",
+    "typescript": "6.0.3",
+    "vite-plugin-solid": "2.11.0",
+    "vitest": "4.1.7"
+  }
+}

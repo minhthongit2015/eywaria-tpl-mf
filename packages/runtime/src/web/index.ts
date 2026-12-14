@@ -1,0 +1,1 @@
+export { resolveWebRoot } from './resolveWebRoot';
