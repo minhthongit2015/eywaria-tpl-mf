@@ -19,7 +19,7 @@
     "build:web": "pnpm --filter @eywaria-tpl-mf/web build && pnpm --filter @eywaria-tpl-mf/web check:budget",
     "check:budget": "pnpm --filter @eywaria-tpl-mf/web check:budget",
     "build:cli": "pnpm --filter @eywaria-tpl-mf/cli build",
-    "build:desktop": "pnpm build && pnpm --filter @eywaria-tpl-mf/desktop bundle",
+    "build:desktop": "pnpm --filter @eywaria-tpl-mf/desktop bundle && pnpm check:budget",
     "build:cli-dist": "pnpm build && pnpm --filter @eywaria-tpl-mf/cli dist",
     "desktop:icons": "pnpm --filter @eywaria-tpl-mf/desktop icons",
     "test": "pnpm --filter @eywaria-tpl-mf/test test",
